@@ -23,11 +23,9 @@ export default function Login() {
   return (
     <div className="flex min-h-screen items-center justify-center bg-stage-bg p-4">
       <div className="w-full max-w-sm">
-        <img src="/logo.png" alt="StageBand" className="mx-auto mb-12 w-16" />
+        <img src="/logo.png" alt="StageBand" className="mx-auto mb-12 w-96" />
 
         <form onSubmit={handleSubmit}>
-          <h1 className="mb-1 text-xl text-stage-muted">Welcome back</h1>
-          <p className="mb-8 text-sm text-stage-muted">Sign in to continue</p>
 
           {error && (
             <p className="mb-6 text-sm text-red-400">{error}</p>
@@ -51,7 +49,7 @@ export default function Login() {
           />
           <button
             type="submit"
-            className="w-full rounded-full bg-stage-gold px-4 py-3 text-sm font-medium text-black transition-opacity hover:opacity-90"
+            className="w-full rounded-full border border-stage-gold bg-stage-bg px-4 py-3 text-sm font-medium text-stage-gold transition-colors hover:bg-stage-gold hover:text-black"
           >
             Sign in
           </button>
