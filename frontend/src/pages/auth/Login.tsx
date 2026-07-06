@@ -21,47 +21,47 @@ export default function Login() {
   }
 
   return (
-    <div className="flex min-h-screen items-center justify-center bg-neutral-950">
-      <form
-        onSubmit={handleSubmit}
-        className="w-full max-w-sm rounded-lg bg-neutral-900 p-8"
-      >
-        <h1 className="mb-6 text-2xl font-bold text-white">Sign in</h1>
+    <div className="flex min-h-screen items-center justify-center bg-stage-bg p-4">
+      <div className="w-full max-w-sm">
+        <img src="/logo.png" alt="StageBand" className="mx-auto mb-12 w-96" />
 
-        {error && (
-          <p className="mb-4 text-sm text-red-400">{error}</p>
-        )}
+        <form onSubmit={handleSubmit}>
 
-        <input
-          type="email"
-          placeholder="Email"
-          value={email}
-          onChange={(e) => setEmail(e.target.value)}
-          className="mb-3 w-full rounded border border-neutral-700 bg-neutral-800 px-3 py-2 text-white outline-none focus:border-amber-500"
-          required
-        />
-        <input
-          type="password"
-          placeholder="Password"
-          value={password}
-          onChange={(e) => setPassword(e.target.value)}
-          className="mb-6 w-full rounded border border-neutral-700 bg-neutral-800 px-3 py-2 text-white outline-none focus:border-amber-500"
-          required
-        />
-        <button
-          type="submit"
-          className="w-full rounded bg-amber-500 px-4 py-2 font-semibold text-black hover:bg-amber-400"
-        >
-          Sign in
-        </button>
+          {error && (
+            <p className="mb-6 text-sm text-red-400">{error}</p>
+          )}
 
-        <p className="mt-4 text-center text-sm text-neutral-400">
-          Don't have an account?{' '}
-          <Link to="/register" className="text-amber-500 hover:underline">
-            Register
+          <input
+            type="email"
+            placeholder="Email"
+            value={email}
+            onChange={(e) => setEmail(e.target.value)}
+            className="mb-5 w-full border-b border-stage-border bg-transparent px-1 pb-2 text-stage-text outline-none transition-colors focus:border-stage-gold"
+            required
+          />
+          <input
+            type="password"
+            placeholder="Password"
+            value={password}
+            onChange={(e) => setPassword(e.target.value)}
+            className="mb-10 w-full border-b border-stage-border bg-transparent px-1 pb-2 text-stage-text outline-none transition-colors focus:border-stage-gold"
+            required
+          />
+          <button
+            type="submit"
+            className="w-full rounded-full border border-stage-gold bg-stage-bg px-4 py-3 text-sm font-medium text-stage-gold transition-colors hover:bg-stage-gold hover:text-black"
+          >
+            Sign in
+          </button>
+        </form>
+
+        <p className="mt-8 text-center text-sm text-stage-muted">
+          New here?{' '}
+          <Link to="/register" className="text-stage-gold hover:underline">
+            Create account
           </Link>
         </p>
-      </form>
+      </div>
     </div>
   )
 }
