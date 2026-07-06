@@ -26,6 +26,7 @@ export default function Login() {
         onSubmit={handleSubmit}
         className="w-full max-w-sm rounded-lg bg-neutral-900 p-8"
       >
+        <img src="/logo.png" alt="StageBand" className="mx-auto mb-6 w-20" />
         <h1 className="mb-6 text-2xl font-bold text-white">Sign in</h1>
 
         {error && (
