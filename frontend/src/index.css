@@ -1,9 +1,32 @@
 @import "tailwindcss";
 
+@theme {
+  --color-stage-bg: #0f0f0f;
+  --color-stage-surface: #1a1a1a;
+  --color-stage-border: #2a2a2a;
+  --color-stage-gold: #ffc300;
+  --color-stage-text: #e5e5e5;
+  --color-stage-muted: #888888;
+}
+
 body {
   margin: 0;
+  background: #0f0f0f;
+  color: #e5e5e5;
+  -webkit-font-smoothing: antialiased;
 }
 
 #root {
   min-height: 100svh;
+}
+
+::selection {
+  background: #ffc300;
+  color: #0f0f0f;
+}
+
+input:-webkit-autofill,
+input:-webkit-autofill:focus {
+  transition: background-color 9999s ease-in-out 0s;
+  -webkit-text-fill-color: #e5e5e5 !important;
 }

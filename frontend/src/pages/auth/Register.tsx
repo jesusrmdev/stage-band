@@ -22,56 +22,57 @@ export default function Register() {
   }
 
   return (
-    <div className="flex min-h-screen items-center justify-center bg-neutral-950">
-      <form
-        onSubmit={handleSubmit}
-        className="w-full max-w-sm rounded-lg bg-neutral-900 p-8"
-      >
-        <img src="/logo.png" alt="StageBand" className="mx-auto mb-6 w-20" />
-        <h1 className="mb-6 text-2xl font-bold text-white">Create account</h1>
+    <div className="flex min-h-screen items-center justify-center bg-stage-bg p-4">
+      <div className="w-full max-w-sm">
+        <img src="/logo.png" alt="StageBand" className="mx-auto mb-12 w-16" />
 
-        {error && (
-          <p className="mb-4 text-sm text-red-400">{error}</p>
-        )}
+        <form onSubmit={handleSubmit}>
+          <h1 className="mb-1 text-xl text-stage-text">Create account</h1>
+          <p className="mb-8 text-sm text-stage-muted">Join StageBand</p>
 
-        <input
-          type="text"
-          placeholder="Name"
-          value={name}
-          onChange={(e) => setName(e.target.value)}
-          className="mb-3 w-full rounded border border-neutral-700 bg-neutral-800 px-3 py-2 text-white outline-none focus:border-amber-500"
-          required
-        />
-        <input
-          type="email"
-          placeholder="Email"
-          value={email}
-          onChange={(e) => setEmail(e.target.value)}
-          className="mb-3 w-full rounded border border-neutral-700 bg-neutral-800 px-3 py-2 text-white outline-none focus:border-amber-500"
-          required
-        />
-        <input
-          type="password"
-          placeholder="Password"
-          value={password}
-          onChange={(e) => setPassword(e.target.value)}
-          className="mb-6 w-full rounded border border-neutral-700 bg-neutral-800 px-3 py-2 text-white outline-none focus:border-amber-500"
-          required
-        />
-        <button
-          type="submit"
-          className="w-full rounded bg-amber-500 px-4 py-2 font-semibold text-black hover:bg-amber-400"
-        >
-          Create account
-        </button>
+          {error && (
+            <p className="mb-6 text-sm text-red-400">{error}</p>
+          )}
 
-        <p className="mt-4 text-center text-sm text-neutral-400">
-          Already have an account?{' '}
-          <Link to="/login" className="text-amber-500 hover:underline">
+          <input
+            type="text"
+            placeholder="Name"
+            value={name}
+            onChange={(e) => setName(e.target.value)}
+            className="mb-5 w-full border-b border-stage-border bg-transparent px-1 pb-2 text-stage-text outline-none transition-colors focus:border-stage-gold"
+            required
+          />
+          <input
+            type="email"
+            placeholder="Email"
+            value={email}
+            onChange={(e) => setEmail(e.target.value)}
+            className="mb-5 w-full border-b border-stage-border bg-transparent px-1 pb-2 text-stage-text outline-none transition-colors focus:border-stage-gold"
+            required
+          />
+          <input
+            type="password"
+            placeholder="Password"
+            value={password}
+            onChange={(e) => setPassword(e.target.value)}
+            className="mb-10 w-full border-b border-stage-border bg-transparent px-1 pb-2 text-stage-text outline-none transition-colors focus:border-stage-gold"
+            required
+          />
+          <button
+            type="submit"
+            className="w-full rounded-full bg-stage-gold px-4 py-3 text-sm font-medium text-black transition-opacity hover:opacity-90"
+          >
+            Create account
+          </button>
+        </form>
+
+        <p className="mt-8 text-center text-sm text-stage-muted">
+          Already a member?{' '}
+          <Link to="/login" className="text-stage-gold hover:underline">
             Sign in
           </Link>
         </p>
-      </form>
+      </div>
     </div>
   )
 }
