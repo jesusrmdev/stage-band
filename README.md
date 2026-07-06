@@ -52,4 +52,6 @@ main (stable, deployable)
 
 ## Status
 
-🚧 Sprint 0 — Architecture & Design
+🚧 Sprint 1 ✅ — Project setup (frontend + backend)
+
+Next: Sprint 2 — Authentication & Login
