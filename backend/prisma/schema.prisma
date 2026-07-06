@@ -1,0 +1,135 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+model User {
+  id        String     @id @default(uuid())
+  email     String     @unique
+  name      String
+  password  String?
+  googleId  String?    @unique
+  avatar    String?
+  members   Member[]
+  invitationsSent Invitation[] @relation("InvitedBy")
+  createdAt DateTime   @default(now())
+  updatedAt DateTime   @updatedAt
+}
+
+model Band {
+  id          String      @id @default(uuid())
+  name        String
+  slug        String      @unique
+  description String?
+  image       String?
+  members     Member[]
+  rehearsals  Rehearsal[]
+  gigs        Gig[]
+  songs       Song[]
+  tools       Tool[]
+  invitations Invitation[]
+  createdAt   DateTime    @default(now())
+  updatedAt   DateTime    @updatedAt
+}
+
+model Member {
+  id         String   @id @default(uuid())
+  userId     String
+  bandId     String
+  role       String   @default("MEMBER") // OWNER | MEMBER
+  instrument String?
+  user       User     @relation(fields: [userId], references: [id])
+  band       Band     @relation(fields: [bandId], references: [id])
+  createdAt  DateTime @default(now())
+
+  @@unique([userId, bandId])
+}
+
+model Invitation {
+  id          String   @id @default(uuid())
+  bandId      String
+  email       String
+  role        String   @default("MEMBER")
+  token       String   @unique
+  status      String   @default("PENDING") // PENDING | ACCEPTED | EXPIRED
+  invitedById String
+  band        Band     @relation(fields: [bandId], references: [id])
+  invitedBy   User     @relation("InvitedBy", fields: [invitedById], references: [id])
+  expiresAt   DateTime
+  createdAt   DateTime @default(now())
+  updatedAt   DateTime @updatedAt
+}
+
+model Rehearsal {
+  id        String   @id @default(uuid())
+  bandId    String
+  title     String?
+  date      DateTime
+  location  String?
+  notes     String?
+  band      Band     @relation(fields: [bandId], references: [id])
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+}
+
+model Gig {
+  id        String    @id @default(uuid())
+  bandId    String
+  title     String
+  date      DateTime
+  venue     String?
+  location  String?
+  notes     String?
+  band      Band      @relation(fields: [bandId], references: [id])
+  setlists  Setlist[]
+  createdAt DateTime  @default(now())
+  updatedAt DateTime  @updatedAt
+}
+
+model Song {
+  id                String    @id @default(uuid())
+  bandId            String
+  title             String
+  artist            String?
+  key               String?
+  duration          Int?
+  lyrics            String?
+  linkUltimateGuitar String?
+  linkSongsterr     String?
+  notes             String?
+  band              Band      @relation(fields: [bandId], references: [id])
+  setlists          Setlist[]
+  createdAt         DateTime  @default(now())
+  updatedAt         DateTime  @updatedAt
+}
+
+model Setlist {
+  id        String   @id @default(uuid())
+  gigId     String
+  songId    String
+  position  Int
+  notes     String?
+  gig       Gig      @relation(fields: [gigId], references: [id])
+  song      Song     @relation(fields: [songId], references: [id])
+  createdAt DateTime @default(now())
+
+  @@unique([gigId, songId])
+  @@unique([gigId, position])
+}
+
+model Tool {
+  id        String   @id @default(uuid())
+  bandId    String
+  name      String
+  url       String?
+  icon      String?
+  category  String?
+  position  Int?
+  band      Band     @relation(fields: [bandId], references: [id])
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+}
