@@ -1,4 +1,5 @@
 import express from 'express'
+import authRoutes from './routes/auth'
 
 const app = express()
 const port = process.env.PORT || 3001
@@ -8,6 +9,8 @@ app.use(express.json())
 app.get('/api/health', (_req, res) => {
   res.json({ status: 'ok' })
 })
+
+app.use('/api/auth', authRoutes)
 
 app.listen(port, () => {
   console.log(`StageBand API running on port ${port}`)
