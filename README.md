@@ -52,6 +52,7 @@ main (stable, deployable)
 
 ## Status
 
-🚧 Sprint 1 ✅ — Project setup (frontend + backend)
+✅ Sprint 1 — Project setup (frontend + backend)
+✅ Sprint 2 — Email/password authentication
 
-Next: Sprint 2 — Authentication & Login
+Next: Sprint 3 — Dashboard

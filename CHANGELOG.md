@@ -9,10 +9,20 @@ and this project adheres to [Semantic Versioning](https://semver.org/).
 
 ### Added
 
-- Project initialization
-- README with stack and status
-- CHANGELOG
-- .gitignore
+- Google OAuth (pending)
+
+## [1.1.0] — 2026-07-06
+
+### Added
+
+- Email/password authentication (register, login, me)
+- JWT token-based session management
+- Auth middleware for protected routes
+- Login and Register pages (dark theme)
+- Zustand auth store with localStorage persistence
+- ProtectedRoute component
+- PrismaClient with Supavisor connection pooler adapter
+- Database migration (9 tables in Supabase)
 
 ## [1.0.0] — 2026-07-06
 
