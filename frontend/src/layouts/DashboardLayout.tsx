@@ -8,6 +8,7 @@ const navItems = [
   { to: '/dashboard/gigs', label: 'Gigs', icon: '★' },
   { to: '/dashboard/songs', label: 'Songs', icon: '♫' },
   { to: '/dashboard/members', label: 'Members', icon: '♪' },
+  { to: '/dashboard/setlists', label: 'Setlists', icon: '≡' },
   { to: '/dashboard/tools', label: 'Tools', icon: '⚙' },
 ]
 
