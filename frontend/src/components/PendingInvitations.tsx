@@ -1,4 +1,4 @@
-import { useEffect, useState } from 'react'
+import { useEffect } from 'react'
 import { useMemberStore } from '../stores/member'
 import { useBandStore } from '../stores/band'
 
