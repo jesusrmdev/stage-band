@@ -11,6 +11,8 @@ interface Props {
     duration: number | null
     youtubeUrl: string | null
     spotifyUrl: string | null
+    linkUltimateGuitar: string | null
+    linkSongsterr: string | null
     notes: string | null
   } | null
   onClose: () => void
@@ -30,6 +32,8 @@ export default function SongForm({ bandId, song, onClose }: Props) {
   )
   const [youtubeUrl, setYoutubeUrl] = useState(song?.youtubeUrl ?? '')
   const [spotifyUrl, setSpotifyUrl] = useState(song?.spotifyUrl ?? '')
+  const [linkUltimateGuitar, setLinkUltimateGuitar] = useState(song?.linkUltimateGuitar ?? '')
+  const [linkSongsterr, setLinkSongsterr] = useState(song?.linkSongsterr ?? '')
   const [notes, setNotes] = useState(song?.notes ?? '')
   const [error, setError] = useState('')
   const create = useSongStore((s) => s.create)
@@ -51,6 +55,8 @@ export default function SongForm({ bandId, song, onClose }: Props) {
           duration,
           youtubeUrl: youtubeUrl || undefined,
           spotifyUrl: spotifyUrl || undefined,
+          linkUltimateGuitar: linkUltimateGuitar || undefined,
+          linkSongsterr: linkSongsterr || undefined,
           notes: notes || undefined,
         })
       } else {
@@ -61,6 +67,8 @@ export default function SongForm({ bandId, song, onClose }: Props) {
           duration,
           youtubeUrl: youtubeUrl || undefined,
           spotifyUrl: spotifyUrl || undefined,
+          linkUltimateGuitar: linkUltimateGuitar || undefined,
+          linkSongsterr: linkSongsterr || undefined,
           notes: notes || undefined,
         })
       }
@@ -141,6 +149,20 @@ export default function SongForm({ bandId, song, onClose }: Props) {
             placeholder="Spotify URL"
             value={spotifyUrl}
             onChange={(e) => setSpotifyUrl(e.target.value)}
+            className="w-full border-b border-stage-border bg-transparent px-1 pb-2 text-stage-text outline-none transition-colors focus:border-stage-gold"
+          />
+          <input
+            type="url"
+            placeholder="Ultimate Guitar URL"
+            value={linkUltimateGuitar}
+            onChange={(e) => setLinkUltimateGuitar(e.target.value)}
+            className="w-full border-b border-stage-border bg-transparent px-1 pb-2 text-stage-text outline-none transition-colors focus:border-stage-gold"
+          />
+          <input
+            type="url"
+            placeholder="Songsterr URL"
+            value={linkSongsterr}
+            onChange={(e) => setLinkSongsterr(e.target.value)}
             className="w-full border-b border-stage-border bg-transparent px-1 pb-2 text-stage-text outline-none transition-colors focus:border-stage-gold"
           />
           <textarea

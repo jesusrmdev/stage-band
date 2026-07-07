@@ -22,6 +22,8 @@ export interface Song {
   duration: number | null
   youtubeUrl: string | null
   spotifyUrl: string | null
+  linkUltimateGuitar: string | null
+  linkSongsterr: string | null
   notes: string | null
   createdAt: string
   updatedAt: string
@@ -29,7 +31,7 @@ export interface Song {
 
 export async function createSong(
   bandId: string,
-  data: { title: string; artist?: string; key?: string; duration?: number; youtubeUrl?: string; spotifyUrl?: string; notes?: string }
+  data: { title: string; artist?: string; key?: string; duration?: number; youtubeUrl?: string; spotifyUrl?: string; linkUltimateGuitar?: string; linkSongsterr?: string; notes?: string }
 ): Promise<Song> {
   return request(`/bands/${bandId}/songs`, {
     method: 'POST',
@@ -52,7 +54,7 @@ export async function getSong(bandId: string, id: string): Promise<Song> {
 export async function updateSong(
   bandId: string,
   id: string,
-  data: { title?: string; artist?: string; key?: string; duration?: number; youtubeUrl?: string; spotifyUrl?: string; notes?: string }
+  data: { title?: string; artist?: string; key?: string; duration?: number; youtubeUrl?: string; spotifyUrl?: string; linkUltimateGuitar?: string; linkSongsterr?: string; notes?: string }
 ): Promise<Song> {
   return request(`/bands/${bandId}/songs/${id}`, {
     method: 'PUT',
