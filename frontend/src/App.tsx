@@ -15,6 +15,7 @@ import GigList from './pages/gigs/GigList'
 import SongList from './pages/songs/SongList'
 import MemberList from './pages/members/MemberList'
 import GigSetlist from './pages/gigs/GigSetlist'
+import ToolList from './pages/tools/ToolList'
 
 function App() {
   const init = useAuthStore((s) => s.init)
@@ -70,6 +71,7 @@ function App() {
             <Route path="/dashboard/songs" element={<SongList />} />
             <Route path="/dashboard/members" element={<MemberList />} />
             <Route path="/dashboard/setlists" element={<GigSetlist />} />
+            <Route path="/dashboard/tools" element={<ToolList />} />
           </Route>
         </Route>
 
