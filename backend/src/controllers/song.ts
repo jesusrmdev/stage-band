@@ -4,7 +4,7 @@ import { AuthRequest } from '../middleware/auth'
 
 export async function createSong(req: AuthRequest, res: Response) {
   const bandId = req.params.bandId as string
-  const { title, artist, key, duration, linkUltimateGuitar, linkSongsterr, notes } = req.body
+  const { title, artist, key, duration, youtubeUrl, spotifyUrl, linkUltimateGuitar, linkSongsterr, notes } = req.body
 
   if (!title) {
     res.status(400).json({ error: 'Title is required' })
@@ -21,7 +21,7 @@ export async function createSong(req: AuthRequest, res: Response) {
   }
 
   const song = await prisma.song.create({
-    data: { bandId, title, artist, key, duration, linkUltimateGuitar, linkSongsterr, notes },
+    data: { bandId, title, artist, key, duration, youtubeUrl, spotifyUrl, linkUltimateGuitar, linkSongsterr, notes },
   })
 
   res.status(201).json(song)
@@ -82,7 +82,7 @@ export async function getSong(req: AuthRequest, res: Response) {
 export async function updateSong(req: AuthRequest, res: Response) {
   const bandId = req.params.bandId as string
   const id = req.params.id as string
-  const { title, artist, key, duration, linkUltimateGuitar, linkSongsterr, notes } = req.body
+  const { title, artist, key, duration, youtubeUrl, spotifyUrl, linkUltimateGuitar, linkSongsterr, notes } = req.body
 
   const member = await prisma.member.findUnique({
     where: { userId_bandId: { userId: req.userId!, bandId } },
@@ -101,7 +101,7 @@ export async function updateSong(req: AuthRequest, res: Response) {
 
   const song = await prisma.song.update({
     where: { id },
-    data: { title, artist, key, duration, linkUltimateGuitar, linkSongsterr, notes },
+    data: { title, artist, key, duration, youtubeUrl, spotifyUrl, linkUltimateGuitar, linkSongsterr, notes },
   })
 
   res.json(song)

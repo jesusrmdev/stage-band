@@ -96,10 +96,12 @@ model Song {
   artist            String?
   key               String?
   duration          Int?
-  lyrics            String?
+  lyrics             String?
+  youtubeUrl         String?
+  spotifyUrl         String?
   linkUltimateGuitar String?
-  linkSongsterr     String?
-  notes             String?
+  linkSongsterr      String?
+  notes              String?
   band              Band      @relation(fields: [bandId], references: [id])
   setlists          Setlist[]
   createdAt         DateTime  @default(now())
