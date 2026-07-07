@@ -30,11 +30,11 @@ export const useRehearsalStore = create<RehearsalState>((set) => ({
   list: async (bandId, filter) => {
     set({ loading: true })
     const rehearsals = await rehearsalService.listRehearsals(bandId, filter)
-    if (filter === 'upcoming') {
-      set({ upcoming: rehearsals, loading: false })
-    } else {
-      set({ rehearsals, loading: false })
-    }
+    set({
+      rehearsals,
+      ...(filter === 'upcoming' ? { upcoming: rehearsals } : {}),
+      loading: false,
+    })
   },
 
   create: async (bandId, data) => {

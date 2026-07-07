@@ -31,11 +31,11 @@ export const useGigStore = create<GigState>((set) => ({
   list: async (bandId, filter) => {
     set({ loading: true })
     const gigs = await gigService.listGigs(bandId, filter)
-    if (filter === 'upcoming') {
-      set({ upcoming: gigs, loading: false })
-    } else {
-      set({ gigs, loading: false })
-    }
+    set({
+      gigs,
+      ...(filter === 'upcoming' ? { upcoming: gigs } : {}),
+      loading: false,
+    })
   },
 
   create: async (bandId, data) => {
