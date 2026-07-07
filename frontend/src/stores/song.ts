@@ -8,8 +8,8 @@ interface Song {
   artist: string | null
   key: string | null
   duration: number | null
-  linkUltimateGuitar: string | null
-  linkSongsterr: string | null
+  youtubeUrl: string | null
+  spotifyUrl: string | null
   notes: string | null
   createdAt: string
   updatedAt: string
@@ -19,8 +19,8 @@ interface SongState {
   songs: Song[]
   loading: boolean
   list: (bandId: string, search?: string) => Promise<void>
-  create: (bandId: string, data: { title: string; artist?: string; key?: string; duration?: number; linkUltimateGuitar?: string; linkSongsterr?: string; notes?: string }) => Promise<Song>
-  update: (bandId: string, id: string, data: { title?: string; artist?: string; key?: string; duration?: number; linkUltimateGuitar?: string; linkSongsterr?: string; notes?: string }) => Promise<Song>
+  create: (bandId: string, data: { title: string; artist?: string; key?: string; duration?: number; youtubeUrl?: string; spotifyUrl?: string; notes?: string }) => Promise<Song>
+  update: (bandId: string, id: string, data: { title?: string; artist?: string; key?: string; duration?: number; youtubeUrl?: string; spotifyUrl?: string; notes?: string }) => Promise<Song>
   remove: (bandId: string, id: string) => Promise<void>
 }
 

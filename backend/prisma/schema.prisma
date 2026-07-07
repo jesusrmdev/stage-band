@@ -97,8 +97,8 @@ model Song {
   key               String?
   duration          Int?
   lyrics            String?
-  linkUltimateGuitar String?
-  linkSongsterr     String?
+  youtubeUrl        String?
+  spotifyUrl        String?
   notes             String?
   band              Band      @relation(fields: [bandId], references: [id])
   setlists          Setlist[]
