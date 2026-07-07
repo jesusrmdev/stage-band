@@ -1,9 +1,8 @@
 {
   "buildCommand": "npm run build",
-  "outputDirectory": ".",
   "devCommand": "npm run dev",
   "installCommand": "npm install",
-  "rewrites": [
-    { "source": "/(.*)", "destination": "/api" }
+  "routes": [
+    { "src": "/(.*)", "dest": "/api" }
   ]
 }
