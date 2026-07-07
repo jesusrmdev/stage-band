@@ -1,4 +1,4 @@
-const API = 'http://localhost:3001/api'
+import { API } from './config'
 
 async function request(path: string, options?: RequestInit) {
   const token = localStorage.getItem('token')
