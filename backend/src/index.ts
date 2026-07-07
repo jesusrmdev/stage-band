@@ -7,6 +7,7 @@ import gigRoutes from './routes/gig'
 import songRoutes from './routes/song'
 import memberRoutes from './routes/member'
 import invitationRoutes from './routes/invitation'
+import setlistRoutes from './routes/setlist'
 
 const app = express()
 const port = process.env.PORT || 3001
@@ -25,6 +26,7 @@ app.use('/api/bands/:bandId/gigs', gigRoutes)
 app.use('/api/bands/:bandId/songs', songRoutes)
 app.use('/api/bands/:bandId/members', memberRoutes)
 app.use('/api/invitations', invitationRoutes)
+app.use('/api/bands/:bandId/setlists', setlistRoutes)
 
 app.listen(port, () => {
   console.log(`StageBand API running on port ${port}`)
