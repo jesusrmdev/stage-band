@@ -1,19 +1,40 @@
 import { useEffect } from 'react'
 import { BrowserRouter, Routes, Route, Navigate } from 'react-router-dom'
 import { useAuthStore } from './stores/auth'
+import { useBandStore } from './stores/band'
 import Login from './pages/auth/Login'
 import Register from './pages/auth/Register'
 import AuthLayout from './layouts/AuthLayout'
+import DashboardLayout from './layouts/DashboardLayout'
 import ProtectedRoute from './components/ProtectedRoute'
+import BandSelector from './pages/bands/BandSelector'
+import CreateBand from './pages/bands/CreateBand'
+import DashboardHome from './pages/dashboard/DashboardHome'
 
 function App() {
   const init = useAuthStore((s) => s.init)
   const user = useAuthStore((s) => s.user)
   const loading = useAuthStore((s) => s.loading)
+  const activeBand = useBandStore((s) => s.activeBand)
+  const setActive = useBandStore((s) => s.setActive)
+  const bands = useBandStore((s) => s.bands)
+  const list = useBandStore((s) => s.list)
 
   useEffect(() => {
     init()
   }, [init])
+
+  useEffect(() => {
+    if (user) {
+      list().then(() => {
+        const savedId = localStorage.getItem('activeBandId')
+        if (savedId) {
+          const band = bands.find((b) => b.id === savedId)
+          if (band) setActive(band)
+        }
+      })
+    }
+  }, [user])
 
   if (loading) return null
 
@@ -23,19 +44,26 @@ function App() {
         <Route element={<AuthLayout />}>
           <Route
             path="/login"
-            element={user ? <Navigate to="/" replace /> : <Login />}
+            element={user ? <Navigate to={activeBand ? '/dashboard' : '/bands'} replace /> : <Login />}
           />
           <Route
             path="/register"
-            element={user ? <Navigate to="/" replace /> : <Register />}
+            element={user ? <Navigate to={activeBand ? '/dashboard' : '/bands'} replace /> : <Register />}
           />
         </Route>
 
         <Route element={<ProtectedRoute />}>
-          <Route path="/" element={<div className="text-white p-8">Dashboard</div>} />
+          <Route path="/bands" element={<BandSelector />} />
+          <Route path="/bands/new" element={<CreateBand />} />
         </Route>
 
-        <Route path="*" element={<Navigate to="/" replace />} />
+        <Route element={<ProtectedRoute />}>
+          <Route element={<DashboardLayout />}>
+            <Route path="/dashboard" element={<DashboardHome />} />
+          </Route>
+        </Route>
+
+        <Route path="*" element={<Navigate to={activeBand ? '/dashboard' : '/bands'} replace />} />
       </Routes>
     </BrowserRouter>
   )

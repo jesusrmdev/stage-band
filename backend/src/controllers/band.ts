@@ -51,7 +51,7 @@ export async function listBands(req: AuthRequest, res: Response) {
 }
 
 export async function getBand(req: AuthRequest, res: Response) {
-  const { id } = req.params
+  const id = req.params.id as string
 
   const member = await prisma.member.findUnique({
     where: { userId_bandId: { userId: req.userId!, bandId: id } },
