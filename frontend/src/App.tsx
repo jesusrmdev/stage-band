@@ -10,6 +10,7 @@ import ProtectedRoute from './components/ProtectedRoute'
 import BandSelector from './pages/bands/BandSelector'
 import CreateBand from './pages/bands/CreateBand'
 import DashboardHome from './pages/dashboard/DashboardHome'
+import RehearsalList from './pages/rehearsals/RehearsalList'
 
 function App() {
   const init = useAuthStore((s) => s.init)
@@ -60,6 +61,7 @@ function App() {
         <Route element={<ProtectedRoute />}>
           <Route element={<DashboardLayout />}>
             <Route path="/dashboard" element={<DashboardHome />} />
+            <Route path="/dashboard/rehearsals" element={<RehearsalList />} />
           </Route>
         </Route>
 

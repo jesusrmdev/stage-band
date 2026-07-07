@@ -2,6 +2,7 @@ import express from 'express'
 import cors from 'cors'
 import authRoutes from './routes/auth'
 import bandRoutes from './routes/band'
+import rehearsalRoutes from './routes/rehearsal'
 
 const app = express()
 const port = process.env.PORT || 3001
@@ -15,6 +16,7 @@ app.get('/api/health', (_req, res) => {
 
 app.use('/api/auth', authRoutes)
 app.use('/api/bands', bandRoutes)
+app.use('/api/bands/:bandId/rehearsals', rehearsalRoutes)
 
 app.listen(port, () => {
   console.log(`StageBand API running on port ${port}`)
