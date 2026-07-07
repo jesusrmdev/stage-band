@@ -11,6 +11,7 @@ import BandSelector from './pages/bands/BandSelector'
 import CreateBand from './pages/bands/CreateBand'
 import DashboardHome from './pages/dashboard/DashboardHome'
 import RehearsalList from './pages/rehearsals/RehearsalList'
+import GigList from './pages/gigs/GigList'
 
 function App() {
   const init = useAuthStore((s) => s.init)
@@ -62,6 +63,7 @@ function App() {
           <Route element={<DashboardLayout />}>
             <Route path="/dashboard" element={<DashboardHome />} />
             <Route path="/dashboard/rehearsals" element={<RehearsalList />} />
+            <Route path="/dashboard/gigs" element={<GigList />} />
           </Route>
         </Route>
 
