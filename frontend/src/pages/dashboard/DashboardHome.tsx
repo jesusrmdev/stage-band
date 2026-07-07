@@ -1,17 +1,34 @@
 import { useEffect } from 'react'
 import { useBandStore } from '../../stores/band'
 import { useRehearsalStore } from '../../stores/rehearsal'
+import { useGigStore } from '../../stores/gig'
 
 export default function DashboardHome() {
   const activeBand = useBandStore((s) => s.activeBand)
-  const upcoming = useRehearsalStore((s) => s.upcoming)
-  const list = useRehearsalStore((s) => s.list)
+  const upcomingRehearsals = useRehearsalStore((s) => s.upcoming)
+  const upcomingGigs = useGigStore((s) => s.upcoming)
+  const listRehearsals = useRehearsalStore((s) => s.list)
+  const listGigs = useGigStore((s) => s.list)
 
   useEffect(() => {
-    if (activeBand) list(activeBand.id, 'upcoming')
-  }, [activeBand, list])
+    if (activeBand) {
+      listRehearsals(activeBand.id, 'upcoming')
+      listGigs(activeBand.id, 'upcoming')
+    }
+  }, [activeBand, listRehearsals, listGigs])
 
-  const nextRehearsal = upcoming[0]
+  const nextRehearsal = upcomingRehearsals[0]
+  const nextGig = upcomingGigs[0]
+
+  function formatDate(date: string) {
+    return new Date(date).toLocaleDateString('en-GB', {
+      weekday: 'short',
+      day: 'numeric',
+      month: 'short',
+      hour: '2-digit',
+      minute: '2-digit',
+    })
+  }
 
   return (
     <div>
@@ -33,13 +50,7 @@ export default function DashboardHome() {
                 {nextRehearsal.title || 'Rehearsal'}
               </p>
               <p className="mt-1 text-sm text-stage-muted">
-                {new Date(nextRehearsal.date).toLocaleDateString('en-GB', {
-                  weekday: 'short',
-                  day: 'numeric',
-                  month: 'short',
-                  hour: '2-digit',
-                  minute: '2-digit',
-                })}
+                {formatDate(nextRehearsal.date)}
               </p>
             </div>
           ) : (
@@ -53,7 +64,17 @@ export default function DashboardHome() {
           <h2 className="mb-1 text-sm font-medium text-stage-muted">
             Next gig
           </h2>
-          <p className="mt-4 text-stage-muted text-sm">No gigs scheduled</p>
+          {nextGig ? (
+            <div className="mt-4">
+              <p className="text-stage-text font-medium">{nextGig.title}</p>
+              <p className="mt-1 text-sm text-stage-muted">
+                {formatDate(nextGig.date)}
+                {nextGig.venue ? ` · ${nextGig.venue}` : ''}
+              </p>
+            </div>
+          ) : (
+            <p className="mt-4 text-stage-muted text-sm">No gigs scheduled</p>
+          )}
         </div>
       </div>
     </div>
