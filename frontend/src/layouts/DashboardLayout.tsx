@@ -1,14 +1,15 @@
 import { Outlet, NavLink, useNavigate } from 'react-router-dom'
 import { useBandStore } from '../stores/band'
 import { useAuthStore } from '../stores/auth'
+import PendingInvitations from '../components/PendingInvitations'
 
 const navItems = [
   { to: '/dashboard', label: 'Home', icon: '♪' },
   { to: '/dashboard/rehearsals', label: 'Rehearsals', icon: '⏱' },
   { to: '/dashboard/gigs', label: 'Gigs', icon: '★' },
   { to: '/dashboard/songs', label: 'Songs', icon: '♫' },
-  { to: '/dashboard/members', label: 'Members', icon: '♪' },
   { to: '/dashboard/setlists', label: 'Setlists', icon: '≡' },
+  { to: '/dashboard/members', label: 'Members', icon: '♪' },
   { to: '/dashboard/tools', label: 'Tools', icon: '⚙' },
 ]
 
@@ -66,6 +67,7 @@ export default function DashboardLayout() {
       </aside>
 
       <main className="ml-56 flex-1 p-8">
+        <PendingInvitations />
         <Outlet />
       </main>
     </div>

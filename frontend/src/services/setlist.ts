@@ -64,7 +64,7 @@ export async function reorderSetlist(
   bandId: string,
   entryId: string,
   position: number
-): Promise<SetlistEntry> {
+): Promise<SetlistEntry[]> {
   return request(`/bands/${bandId}/setlists/${entryId}/reorder`, {
     method: 'PUT',
     body: JSON.stringify({ position }),

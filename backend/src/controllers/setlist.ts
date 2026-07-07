@@ -137,15 +137,38 @@ export async function reorderSetlist(req: AuthRequest, res: Response) {
     return
   }
 
-  const updated = await prisma.setlist.update({
-    where: { id },
-    data: { position },
+  const oldPos = entry.position
+  const newPos = position
+  const gigId = entry.gigId
+
+  await prisma.$transaction(async (tx) => {
+    if (newPos < oldPos) {
+      await tx.setlist.updateMany({
+        where: { gigId, position: { gte: newPos, lt: oldPos } },
+        data: { position: { increment: 1 } },
+      })
+    } else if (newPos > oldPos) {
+      await tx.setlist.updateMany({
+        where: { gigId, position: { gt: oldPos, lte: newPos } },
+        data: { position: { decrement: 1 } },
+      })
+    }
+
+    await tx.setlist.update({
+      where: { id },
+      data: { position: newPos },
+    })
+  })
+
+  const entries = await prisma.setlist.findMany({
+    where: { gigId },
     include: {
       song: {
         select: { id: true, title: true, artist: true, key: true, duration: true },
       },
     },
+    orderBy: { position: 'asc' },
   })
 
-  res.json(updated)
+  res.json(entries)
 }
