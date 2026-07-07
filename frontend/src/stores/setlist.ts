@@ -21,7 +21,7 @@ interface SetlistState {
   list: (bandId: string, gigId: string) => Promise<void>
   addSong: (bandId: string, gigId: string, songId: string) => Promise<void>
   removeSong: (bandId: string, entryId: string) => Promise<void>
-  reorder: (bandId: string, entryId: string, position: number) => Promise<void>
+  reorder: (bandId: string, entries: SetlistEntry[], entryId: string, position: number) => Promise<void>
 }
 
 export const useSetlistStore = create<SetlistState>((set) => ({
@@ -46,10 +46,9 @@ export const useSetlistStore = create<SetlistState>((set) => ({
     }))
   },
 
-  reorder: async (bandId, entryId, position) => {
-    const entry = await setlistService.reorderSetlist(bandId, entryId, position)
-    set((s) => ({
-      entries: s.entries.map((e) => (e.id === entryId ? entry : e)),
-    }))
+  reorder: async (bandId, entries, entryId, position) => {
+    set({ entries })
+    const serverEntries = await setlistService.reorderSetlist(bandId, entryId, position)
+    set({ entries: serverEntries })
   },
 }))

@@ -1,4 +1,4 @@
-const API = 'http://localhost:3001/api'
+import { API } from './config'
 
 async function request(path: string, options?: RequestInit) {
   const token = localStorage.getItem('token')
@@ -64,7 +64,7 @@ export async function reorderSetlist(
   bandId: string,
   entryId: string,
   position: number
-): Promise<SetlistEntry> {
+): Promise<SetlistEntry[]> {
   return request(`/bands/${bandId}/setlists/${entryId}/reorder`, {
     method: 'PUT',
     body: JSON.stringify({ position }),

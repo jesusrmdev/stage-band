@@ -1,6 +1,7 @@
 import { useEffect } from 'react'
 import { useNavigate } from 'react-router-dom'
 import { useBandStore } from '../../stores/band'
+import PendingInvitations from '../../components/PendingInvitations'
 
 export default function BandSelector() {
   const navigate = useNavigate()
@@ -26,6 +27,8 @@ export default function BandSelector() {
     <div className="flex min-h-screen items-center justify-center bg-stage-bg p-4">
       <div className="w-full max-w-lg">
         <img src="/logo.png" alt="StageBand" className="mx-auto mb-12 w-32" />
+
+        <PendingInvitations />
 
         <h1 className="mb-8 text-center text-lg text-stage-muted">
           Select a band
