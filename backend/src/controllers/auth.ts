@@ -66,3 +66,15 @@ export async function me(req: AuthRequest, res: Response) {
   }
   res.json(user)
 }
+
+export async function updateProfile(req: AuthRequest, res: Response) {
+  const { name } = req.body
+
+  const user = await prisma.user.update({
+    where: { id: req.userId },
+    data: { name },
+    select: { id: true, email: true, name: true, avatar: true },
+  })
+
+  res.json(user)
+}

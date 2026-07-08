@@ -15,6 +15,7 @@ interface AuthState {
   register: (email: string, password: string, name: string) => Promise<void>
   logout: () => void
   init: () => Promise<void>
+  updateProfile: (name: string) => Promise<void>
 }
 
 export const useAuthStore = create<AuthState>((set) => ({
@@ -51,5 +52,10 @@ export const useAuthStore = create<AuthState>((set) => ({
       localStorage.removeItem('token')
       set({ loading: false })
     }
+  },
+
+  updateProfile: async (name) => {
+    const user = await authService.updateProfile(name)
+    set({ user })
   },
 }))

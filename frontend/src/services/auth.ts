@@ -30,3 +30,10 @@ export async function login(email: string, password: string) {
 export async function getMe() {
   return request('/auth/me')
 }
+
+export async function updateProfile(name: string) {
+  return request('/auth/me', {
+    method: 'PUT',
+    body: JSON.stringify({ name }),
+  })
+}

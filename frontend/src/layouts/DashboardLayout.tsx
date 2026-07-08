@@ -12,6 +12,7 @@ const navItems = [
   { to: '/dashboard/setlists', label: 'Setlists', icon: '≡' },
   { to: '/dashboard/members', label: 'Members', icon: '♪' },
   { to: '/dashboard/tools', label: 'Tools', icon: '⚙' },
+  { to: '/dashboard/settings', label: 'Settings', icon: '☰' },
 ]
 
 export default function DashboardLayout() {
