@@ -1,4 +1,4 @@
-import { useEffect, useState } from 'react'
+import { useEffect, useState, useRef } from 'react'
 import { DndContext, closestCenter, KeyboardSensor, PointerSensor, useSensor, useSensors } from '@dnd-kit/core'
 import type { DragEndEvent } from '@dnd-kit/core'
 import { SortableContext, sortableKeyboardCoordinates, verticalListSortingStrategy, useSortable, arrayMove } from '@dnd-kit/sortable'
@@ -71,6 +71,88 @@ function RemoveButton({ entry }: { entry: any }) {
   )
 }
 
+function GigSelector({
+  gigs,
+  selectedGigId,
+  onSelect,
+}: {
+  gigs: { id: string; title: string; date: string }[]
+  selectedGigId: string | null
+  onSelect: (id: string | null) => void
+}) {
+  const [open, setOpen] = useState(false)
+  const ref = useRef<HTMLDivElement>(null)
+
+  useEffect(() => {
+    function handleClickOutside(e: MouseEvent) {
+      if (ref.current && !ref.current.contains(e.target as Node)) {
+        setOpen(false)
+      }
+    }
+    document.addEventListener('mousedown', handleClickOutside)
+    return () => document.removeEventListener('mousedown', handleClickOutside)
+  }, [])
+
+  const selected = gigs.find((g) => g.id === selectedGigId)
+
+  return (
+    <div className="mb-8">
+      <label className="mb-2 block text-sm text-stage-muted">Select gig</label>
+      <div className="relative" ref={ref}>
+        <button
+          type="button"
+          onClick={() => setOpen(!open)}
+          className="w-full max-w-xs border-b border-stage-border bg-transparent px-1 pb-2 text-left text-stage-text outline-none transition-colors focus:border-stage-gold"
+        >
+          {selected
+            ? `${selected.title} — ${new Date(selected.date).toLocaleDateString('en-GB')}`
+            : 'Select a gig...'}
+        </button>
+        {open && (
+          <div className="absolute left-0 top-full z-10 mt-1 max-h-60 w-full max-w-xs overflow-y-auto rounded-xl border border-stage-border bg-stage-surface py-1 shadow-lg">
+            {gigs.length === 0 ? (
+              <p className="px-4 py-3 text-sm text-stage-muted">No gigs available</p>
+            ) : (
+              gigs.map((gig) => (
+                <button
+                  key={gig.id}
+                  type="button"
+                  onClick={() => {
+                    onSelect(gig.id)
+                    setOpen(false)
+                  }}
+                  className={`w-full px-4 py-2.5 text-left text-sm transition-colors hover:bg-stage-border ${
+                    gig.id === selectedGigId
+                      ? 'text-stage-gold'
+                      : 'text-stage-text'
+                  }`}
+                >
+                  {gig.title}
+                  <span className="ml-2 text-stage-muted">
+                    {new Date(gig.date).toLocaleDateString('en-GB')}
+                  </span>
+                </button>
+              ))
+            )}
+            {selectedGigId && (
+              <button
+                type="button"
+                onClick={() => {
+                  onSelect(null)
+                  setOpen(false)
+                }}
+                className="w-full border-t border-stage-border px-4 py-2.5 text-left text-sm text-stage-muted transition-colors hover:text-stage-text"
+              >
+                Clear selection
+              </button>
+            )}
+          </div>
+        )}
+      </div>
+    </div>
+  )
+}
+
 export default function GigSetlist() {
   const activeBand = useBandStore((s) => s.activeBand)
   const gigs = useGigStore((s) => s.gigs)
@@ -126,21 +208,11 @@ export default function GigSetlist() {
     <div>
       <h1 className="mb-8 text-xl text-stage-text">Setlists</h1>
 
-      <div className="mb-8">
-        <label className="mb-2 block text-sm text-stage-muted">Select gig</label>
-        <select
-          value={selectedGigId ?? ''}
-          onChange={(e) => setSelectedGigId(e.target.value || null)}
-          className="w-full max-w-xs border-b border-stage-border bg-transparent px-1 pb-2 text-stage-text outline-none transition-colors focus:border-stage-gold"
-        >
-          <option value="" className="bg-stage-surface">Select a gig...</option>
-          {gigs.map((gig) => (
-            <option key={gig.id} value={gig.id} className="bg-stage-surface">
-              {gig.title} — {new Date(gig.date).toLocaleDateString('en-GB')}
-            </option>
-          ))}
-        </select>
-      </div>
+      <GigSelector
+        gigs={gigs}
+        selectedGigId={selectedGigId}
+        onSelect={(id) => setSelectedGigId(id)}
+      />
 
       {selectedGig && (
         <div>
