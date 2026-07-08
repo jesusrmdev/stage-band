@@ -8,3 +8,6 @@ build/
 .next/
 .cache/
 coverage/
+# Vercel
+backend/.vercel/
+frontend/.vercel/
