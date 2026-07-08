@@ -9,7 +9,7 @@ SaaS platform for bands to manage rehearsals, gigs, setlists, repertoire, member
 | Frontend | React + TypeScript + Vite |
 | Styling | Tailwind CSS |
 | Backend | Node.js + Express |
-| Database | PostgreSQL (Neon) |
+| Database | PostgreSQL (Supabase) |
 | ORM | Prisma |
 | Auth | Email/password + Google OAuth |
 | Deploy | Vercel |
@@ -54,5 +54,19 @@ main (stable, deployable)
 
 ✅ Sprint 1 — Project setup (frontend + backend)
 ✅ Sprint 2 — Email/password authentication
+✅ Sprint 3 — Dashboard layout + Band CRUD
+✅ Sprint 4 — Rehearsal CRUD
+✅ Sprint 5 — Gig CRUD
+✅ Sprint 6 — Songs, Members, Setlists (drag-and-drop), Tools + Invitations
+✅ Sprint 7 — Mobile responsiveness + Vercel deployment
 
-Next: Sprint 3 — Dashboard
+### Production
+
+| Service | URL |
+|---------|-----|
+| Frontend | https://stageband-frontend.vercel.app |
+| Backend  | https://stageband-backend.vercel.app |
+
+Test users: `test@stageband.com` / `test123` — `test2@stageband.com` / `test123`
+
+Next: Settings page, user profile, password recovery, invitation emails

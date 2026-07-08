@@ -81,22 +81,60 @@ chore: configure eslint
 | Frontend | React + TypeScript + Vite |
 | Styling | Tailwind CSS |
 | Backend | Node.js + Express |
-| Database | PostgreSQL (Neon) |
+| Database | PostgreSQL (Supabase) |
 | ORM | Prisma |
 | Auth | Email/password + Google OAuth |
 | Deploy | Vercel |
+
+## Progress
+
+### Done (v0.1.0)
+
+- Sprint 1 — Project setup (Vite + React + TypeScript + Tailwind + Express + Prisma + Supabase)
+- Sprint 2 — Email/password auth (register, login, me, JWT middleware, Zustand auth store)
+- Sprint 3 — Dashboard layout + Band CRUD (sidebar nav, create/select/list bands)
+- Sprint 4 — Rehearsal CRUD (upcoming/past filter, modal form)
+- Sprint 5 — Gig CRUD (same structure as rehearsals)
+- Sprint 6 — Songs (CRUD + search, key/duration/links), Members (invite/remove/accept), Setlists (drag-and-drop with @dnd-kit), Tools (CRUD with icon grid)
+- Sprint 7 — Mobile responsiveness (hamburger sidebar, responsive auth) + Vercel deployment
+
+### Production URLs
+
+| Service | URL |
+|---------|-----|
+| Frontend | https://stageband-frontend.vercel.app |
+| Backend  | https://stageband-backend.vercel.app |
+
+Test users: `test@stageband.com` / `test123` | `test2@stageband.com` / `test123`
+
+### Blocked
+
+- Invitation email sending (Nodemailer + Gmail App Password — requires user to enable 2FA on sender Gmail)
 
 ## Architecture Decisions
 
 - **Multi-band SaaS**: data isolated by `bandId` on all entities
 - **Roles**: OWNER (invite, delete, transfer) and MEMBER (full CRUD)
 - **Invitations**: by email, token-based, accepted on login/register
-- **Auth**: dual strategy — email/password and Google OAuth
+- **Auth**: dual strategy — email/password and Google OAuth (OAuth deferred)
 - **Offline**: future sprint (PWA)
+- **Deployment**: two separate Vercel projects in same repo (professional monorepo pattern)
+- **Serverless**: Express extracted to app.ts, api/index.js (JS due to TS 6 incompatibility with @vercel/node)
 
 ## Database Model
 
 See `docs/architecture/01-database-model.md` for full schema.
+
+## Critical Context
+
+- Supabase project ref: blvmobkumifyakvqjyfa; region eu-west-1
+- Prisma 7 adapter: `PrismaPg` with `pg.Pool` (Supavisor pooler)
+- `NODE_TLS_REJECT_UNAUTHORIZED=0` required for Supabase self-signed cert
+- JWT in localStorage; expiry 7 days; fallback secret: 'stageband-dev-secret'
+- Backend requires `prisma generate` before `tsc` in build
+- CORS: comma-separated origins via CORS_ORIGIN env var
+- Vercel Node.js: 24.x recommended (20.x deprecated after 2026-10-01)
+- Cold start on Vercel free tier ~30s
 
 ## Mentor Behavior
 
