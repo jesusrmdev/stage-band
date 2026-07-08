@@ -1,0 +1,21 @@
+{
+  "name": "StageBand",
+  "short_name": "StageBand",
+  "description": "SaaS platform for bands to manage rehearsals, gigs, setlists, repertoire, members, and tools.",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#0f0f0f",
+  "theme_color": "#0f0f0f",
+  "icons": [
+    {
+      "src": "/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png"
+    },
+    {
+      "src": "/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png"
+    }
+  ]
+}
