@@ -24,7 +24,6 @@ function App() {
   const loading = useAuthStore((s) => s.loading)
   const activeBand = useBandStore((s) => s.activeBand)
   const setActive = useBandStore((s) => s.setActive)
-  const bands = useBandStore((s) => s.bands)
   const list = useBandStore((s) => s.list)
 
   useEffect(() => {
@@ -36,8 +35,12 @@ function App() {
       list().then(() => {
         const savedId = localStorage.getItem('activeBandId')
         if (savedId) {
-          const band = bands.find((b) => b.id === savedId)
-          if (band) setActive(band)
+          const band = useBandStore.getState().bands.find((b) => b.id === savedId)
+          if (band) {
+            setActive(band)
+          } else {
+            localStorage.removeItem('activeBandId')
+          }
         }
       })
     }
