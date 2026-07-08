@@ -11,7 +11,60 @@ and this project adheres to [Semantic Versioning](https://semver.org/).
 
 - Google OAuth (pending)
 - Password recovery (pending)
-- Settings page (pending)
+
+## [0.3.8] — 2026-07-08
+
+### Added
+
+- Settings page with three tabs: Band (edit name/desc), Profile (edit name), Danger Zone (transfer ownership, leave band, delete band with name confirmation)
+- OG image (1200x630, dark bg, centered logo) + social meta tags in `index.html`
+- PWA manifest + icons (192, 512, apple-touch-icon) for mobile install
+- Custom GigSelector component replacing native `<select>` (dark theme, click-outside-to-close)
+- Touch sensor for mobile drag-and-drop (150ms delay, 5px tolerance, drag handle touch-action: none, larger handle)
+
+### Changed
+
+- Logo sizing across auth (`w-80 sm:w-96`), band selector (`w-64 sm:w-80`), and sidebar (`w-16`)
+- Sidebar layout: vertical centered with band name below logo (no truncate)
+- `GigSetlist.tsx` gig filter: native select replaced with custom GigSelector
+
+### Fixed
+
+- Page reload crash: stale closure `bands` variable replaced with `useBandStore.getState().bands.find()`
+- Sidebar band name hidden by `truncate` class
+
+## [0.3.4] — 2026-07-08
+
+### Fixed
+
+- Sidebar logo repositioned inside scrollable area to avoid disappearing on overflow
+
+## [0.3.0] — 2026-07-08
+
+### Changed
+
+- Sidebar logo size reduced from `w-32` to `w-24`
+
+## [0.2.0] — 2026-07-08
+
+### Changed
+
+- Login/Register logo size responsiveness: `w-3/4` → `w-80 sm:w-96`
+- BandSelector logo: `w-3/5` → `w-64 sm:w-80`
+- Sidebar logo: `w-20` → `w-24`
+
+## [0.1.2] — 2026-07-07
+
+### Fixed
+
+- Vercel 404 on `/dashboard/settings` directly accessed (catch-all fallback)
+
+## [0.1.1] — 2026-07-07
+
+### Added
+
+- Settings page initial path `/dashboard/settings` with placeholder content
+- Sidebar "Settings" link
 
 ## [0.1.0] — 2026-07-07
 
