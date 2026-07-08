@@ -48,8 +48,8 @@ export default function DashboardLayout() {
         }`}
       >
         <div className="flex items-center gap-3 border-b border-stage-border px-5 py-4">
-          <img src="/logo.png" alt="" className="w-10" />
-          <span className="truncate text-base font-medium text-stage-text">
+          <img src="/logo.png" alt="" className="w-12" />
+          <span className="truncate text-sm font-medium text-stage-text">
             {activeBand?.name}
           </span>
         </div>
