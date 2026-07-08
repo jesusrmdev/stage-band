@@ -23,7 +23,7 @@ export default function Login() {
   return (
     <div className="flex min-h-screen items-center justify-center bg-stage-bg p-4">
       <div className="w-full max-w-sm">
-        <img src="/logo.png" alt="StageBand" className="mx-auto mb-12 w-72 sm:w-96" />
+        <img src="/logo.png" alt="StageBand" className="mx-auto mb-12 w-80 sm:w-96" />
 
         <form onSubmit={handleSubmit}>
 
