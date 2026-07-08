@@ -1,5 +1,5 @@
 import { useEffect, useState, useRef } from 'react'
-import { DndContext, closestCenter, KeyboardSensor, PointerSensor, useSensor, useSensors } from '@dnd-kit/core'
+import { DndContext, closestCenter, KeyboardSensor, PointerSensor, TouchSensor, useSensor, useSensors } from '@dnd-kit/core'
 import type { DragEndEvent } from '@dnd-kit/core'
 import { SortableContext, sortableKeyboardCoordinates, verticalListSortingStrategy, useSortable, arrayMove } from '@dnd-kit/sortable'
 import { CSS } from '@dnd-kit/utilities'
@@ -33,7 +33,8 @@ function SortableItem({ entry }: { entry: any }) {
     >
       <div className="flex items-center gap-4" {...attributes} {...listeners}>
         <svg
-          className="h-4 w-4 cursor-grab text-stage-muted"
+          className="h-5 w-5 cursor-grab text-stage-muted"
+          style={{ touchAction: 'none' }}
           viewBox="0 0 16 16"
           fill="none"
         >
@@ -168,7 +169,8 @@ export default function GigSetlist() {
   const [showAddSong, setShowAddSong] = useState(false)
 
   const sensors = useSensors(
-    useSensor(PointerSensor, { activationConstraint: { distance: 8 } }),
+    useSensor(PointerSensor, { activationConstraint: { distance: 5 } }),
+    useSensor(TouchSensor, { activationConstraint: { delay: 150, tolerance: 5 } }),
     useSensor(KeyboardSensor, { coordinateGetter: sortableKeyboardCoordinates })
   )
 
