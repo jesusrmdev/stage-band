@@ -43,13 +43,13 @@ export default function DashboardLayout() {
       )}
 
       <aside
-        className={`fixed left-0 top-0 z-50 flex h-screen w-72 flex-col border-r border-stage-border bg-stage-surface transition-transform duration-200 lg:translate-x-0 ${
+        className={`fixed left-0 top-0 z-50 flex h-screen w-56 flex-col border-r border-stage-border bg-stage-surface transition-transform duration-200 lg:translate-x-0 ${
           mobileMenuOpen ? 'translate-x-0' : '-translate-x-full'
         }`}
       >
         <div className="flex items-center gap-3 border-b border-stage-border px-5 py-4">
           <img src="/logo.png" alt="" className="w-10" />
-          <span className="truncate text-sm font-medium text-stage-text">
+          <span className="truncate text-base font-medium text-stage-text">
             {activeBand?.name}
           </span>
         </div>
@@ -61,7 +61,7 @@ export default function DashboardLayout() {
               to={item.to}
               end={item.to === '/dashboard'}
               className={({ isActive }) =>
-                `flex items-center gap-3 rounded-lg px-3 py-2 text-sm transition-colors ${
+                `flex items-center gap-3 rounded-lg px-3 py-2 text-base transition-colors ${
                   isActive
                     ? 'bg-stage-gold/10 text-stage-gold'
                     : 'text-stage-muted hover:text-stage-text'
@@ -77,14 +77,14 @@ export default function DashboardLayout() {
         <div className="border-t border-stage-border p-3">
           <button
             onClick={() => { handleLogout(); closeMenu() }}
-            className="w-full rounded-lg px-3 py-2 text-left text-sm text-stage-muted transition-colors hover:text-red-400"
+            className="w-full rounded-lg px-3 py-2 text-left text-base text-stage-muted transition-colors hover:text-red-400"
           >
             Logout
           </button>
         </div>
       </aside>
 
-      <main className="flex-1 p-4 lg:ml-72 lg:p-8">
+      <main className="flex-1 p-4 lg:ml-56 lg:p-8">
         <button
           onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
           className="mb-4 rounded-lg p-2 text-stage-muted transition-colors hover:text-stage-text lg:hidden"
