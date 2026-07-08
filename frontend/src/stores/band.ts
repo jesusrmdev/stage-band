@@ -17,6 +17,10 @@ interface BandState {
   list: () => Promise<void>
   create: (name: string, description?: string) => Promise<Band>
   setActive: (band: Band) => void
+  update: (id: string, data: { name?: string; description?: string | null; image?: string | null }) => Promise<void>
+  removeBand: (id: string) => Promise<void>
+  transferOwnership: (bandId: string, memberId: string) => Promise<void>
+  leaveBand: (bandId: string) => Promise<void>
 }
 
 export const useBandStore = create<BandState>((set) => ({
@@ -37,4 +41,32 @@ export const useBandStore = create<BandState>((set) => ({
   },
 
   setActive: (band) => set({ activeBand: band }),
+
+  update: async (id, data) => {
+    const band = await bandService.updateBand(id, data)
+    set((s) => ({
+      bands: s.bands.map((b) => (b.id === id ? { ...b, ...band } : b)),
+      activeBand: s.activeBand?.id === id ? { ...s.activeBand, ...band } : s.activeBand,
+    }))
+  },
+
+  removeBand: async (id) => {
+    await bandService.deleteBand(id)
+    set((s) => ({
+      bands: s.bands.filter((b) => b.id !== id),
+      activeBand: s.activeBand?.id === id ? null : s.activeBand,
+    }))
+  },
+
+  transferOwnership: async (bandId, memberId) => {
+    await bandService.transferOwnership(bandId, memberId)
+  },
+
+  leaveBand: async (bandId) => {
+    await bandService.leaveBand(bandId)
+    set((s) => ({
+      bands: s.bands.filter((b) => b.id !== bandId),
+      activeBand: s.activeBand?.id === bandId ? null : s.activeBand,
+    }))
+  },
 }))
