@@ -47,8 +47,8 @@ export default function DashboardLayout() {
           mobileMenuOpen ? 'translate-x-0' : '-translate-x-full'
         }`}
       >
-        <div className="flex flex-col items-center gap-1 border-b border-stage-border px-5 py-6">
-          <img src="/logo.png" alt="" className="w-16" />
+        <div className="flex items-center gap-3 border-b border-stage-border px-5 py-4">
+          <img src="/logo.png" alt="" className="w-14" />
           <span className="truncate text-sm font-medium text-stage-text">
             {activeBand?.name}
           </span>
