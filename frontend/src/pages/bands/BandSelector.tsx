@@ -26,7 +26,7 @@ export default function BandSelector() {
   return (
     <div className="flex min-h-screen items-center justify-center bg-stage-bg p-4">
       <div className="w-full max-w-lg">
-        <img src="/logo.png" alt="StageBand" className="mx-auto mb-12 w-56 sm:w-72" />
+        <img src="/logo.png" alt="StageBand" className="mx-auto mb-12 w-64 sm:w-80" />
 
         <PendingInvitations />
 
