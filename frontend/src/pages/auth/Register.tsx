@@ -24,7 +24,7 @@ export default function Register() {
   return (
     <div className="flex min-h-screen items-center justify-center bg-stage-bg p-4">
       <div className="w-full max-w-sm">
-        <img src="/logo.png" alt="StageBand" className="mx-auto mb-12 w-48 sm:w-64" />
+        <img src="/logo.png" alt="StageBand" className="mx-auto mb-12 w-64 sm:w-80" />
 
         <form onSubmit={handleSubmit}>
 
