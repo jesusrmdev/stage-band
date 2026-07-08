@@ -43,7 +43,7 @@ export default function DashboardLayout() {
       )}
 
       <aside
-        className={`fixed left-0 top-0 z-50 flex h-screen w-56 flex-col border-r border-stage-border bg-stage-surface transition-transform duration-200 lg:translate-x-0 ${
+        className={`fixed left-0 top-0 z-50 flex h-screen w-72 flex-col border-r border-stage-border bg-stage-surface transition-transform duration-200 lg:translate-x-0 ${
           mobileMenuOpen ? 'translate-x-0' : '-translate-x-full'
         }`}
       >
@@ -84,7 +84,7 @@ export default function DashboardLayout() {
         </div>
       </aside>
 
-      <main className="flex-1 p-4 lg:ml-56 lg:p-8">
+      <main className="flex-1 p-4 lg:ml-72 lg:p-8">
         <button
           onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
           className="mb-4 rounded-lg p-2 text-stage-muted transition-colors hover:text-stage-text lg:hidden"
