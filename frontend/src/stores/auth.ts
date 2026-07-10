@@ -16,6 +16,7 @@ interface AuthState {
   logout: () => void
   init: () => Promise<void>
   updateProfile: (name: string) => Promise<void>
+  changePassword: (currentPassword: string, newPassword: string) => Promise<void>
 }
 
 export const useAuthStore = create<AuthState>((set) => ({
@@ -57,5 +58,9 @@ export const useAuthStore = create<AuthState>((set) => ({
   updateProfile: async (name) => {
     const user = await authService.updateProfile(name)
     set({ user })
+  },
+
+  changePassword: async (currentPassword, newPassword) => {
+    await authService.changePassword(currentPassword, newPassword)
   },
 }))
