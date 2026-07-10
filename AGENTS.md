@@ -88,7 +88,7 @@ chore: configure eslint
 
 ## Progress
 
-### Done (v0.1.0 … v0.3.8)
+### Done (v0.1.0 … v0.4.2 - Beta)
 
 - Sprint 1 — Project setup (Vite + React + TypeScript + Tailwind + Express + Prisma + Supabase)
 - Sprint 2 — Email/password auth (register, login, me, JWT middleware, Zustand auth store)
@@ -105,6 +105,9 @@ chore: configure eslint
 - Page reload stale closure fix
 - Logo sizing: auth (`w-80 sm:w-96`), band selector (`w-64 sm:w-80`), sidebar (`w-16`)
 - Logo centered in sidebar with band name below (no truncate)
+- Password change endpoint (`PUT /auth/password`) + UI in Settings
+- `onDelete: Cascade` on all Band relations (fixes band deletion)
+- Beta release v0.4.2
 
 ### Production URLs
 

@@ -12,6 +12,25 @@ and this project adheres to [Semantic Versioning](https://semver.org/).
 - Google OAuth (pending)
 - Password recovery (pending)
 
+## [0.4.2] — 2026-07-10 (Beta)
+
+### Fixed
+
+- Band deletion failing with "Request failed" due to missing `onDelete: Cascade` on all Band relations (members, rehearsals, gigs, songs, setlists, tools, invitations)
+
+## [0.4.1] — 2026-07-10
+
+### Changed
+
+- Backend Node.js engine updated from 20.x to 24.x for Vercel compatibility
+
+## [0.4.0] — 2026-07-10
+
+### Added
+
+- Password change from Settings → Profile (current password + new password)
+- `PUT /auth/password` endpoint (authMiddleware protected)
+
 ## [0.3.8] — 2026-07-08
 
 ### Added
