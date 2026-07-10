@@ -78,3 +78,37 @@ export async function updateProfile(req: AuthRequest, res: Response) {
 
   res.json(user)
 }
+
+export async function changePassword(req: AuthRequest, res: Response) {
+  const { currentPassword, newPassword } = req.body
+
+  if (!currentPassword || !newPassword) {
+    res.status(400).json({ error: 'Current password and new password required' })
+    return
+  }
+
+  if (newPassword.length < 6) {
+    res.status(400).json({ error: 'New password must be at least 6 characters' })
+    return
+  }
+
+  const user = await prisma.user.findUnique({ where: { id: req.userId } })
+  if (!user || !user.password) {
+    res.status(404).json({ error: 'User not found' })
+    return
+  }
+
+  const valid = await bcrypt.compare(currentPassword, user.password)
+  if (!valid) {
+    res.status(401).json({ error: 'Current password is incorrect' })
+    return
+  }
+
+  const hashed = await bcrypt.hash(newPassword, 10)
+  await prisma.user.update({
+    where: { id: req.userId },
+    data: { password: hashed },
+  })
+
+  res.json({ message: 'Password updated' })
+}

@@ -59,6 +59,9 @@ main (stable, deployable)
 ✅ Sprint 5 — Gig CRUD
 ✅ Sprint 6 — Songs, Members, Setlists (drag-and-drop), Tools + Invitations
 ✅ Sprint 7 — Mobile responsiveness + Vercel deployment
+✅ Sprint 8 — Settings page (band edit, delete, transfer ownership, leave band, user profile)
+
+### Latest Release — [v0.3.8](https://github.com/jesusrmdev/StageBand/releases/tag/v0.3.8)
 
 ### Production
 
@@ -69,4 +72,4 @@ main (stable, deployable)
 
 Test users: `test@stageband.com` / `test123` — `test2@stageband.com` / `test123`
 
-Next: Settings page, user profile, password recovery, invitation emails
+Next: Password recovery, invitation emails (Nodemailer), Google OAuth

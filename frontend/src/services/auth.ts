@@ -37,3 +37,10 @@ export async function updateProfile(name: string) {
     body: JSON.stringify({ name }),
   })
 }
+
+export async function changePassword(currentPassword: string, newPassword: string) {
+  return request('/auth/password', {
+    method: 'PUT',
+    body: JSON.stringify({ currentPassword, newPassword }),
+  })
+}

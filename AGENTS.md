@@ -88,7 +88,7 @@ chore: configure eslint
 
 ## Progress
 
-### Done (v0.1.0)
+### Done (v0.1.0 … v0.3.8)
 
 - Sprint 1 — Project setup (Vite + React + TypeScript + Tailwind + Express + Prisma + Supabase)
 - Sprint 2 — Email/password auth (register, login, me, JWT middleware, Zustand auth store)
@@ -97,6 +97,14 @@ chore: configure eslint
 - Sprint 5 — Gig CRUD (same structure as rehearsals)
 - Sprint 6 — Songs (CRUD + search, key/duration/links), Members (invite/remove/accept), Setlists (drag-and-drop with @dnd-kit), Tools (CRUD with icon grid)
 - Sprint 7 — Mobile responsiveness (hamburger sidebar, responsive auth) + Vercel deployment
+- Sprint 8 — Settings page (Band: edit name/desc; Profile: edit name; Danger Zone: transfer ownership, leave band, delete band with name confirmation)
+- Social meta tags + OG image (1200x630) for link preview
+- PWA manifest + app icons for mobile install
+- Custom GigSelector dropdown (dark theme, click-outside-to-close)
+- Touch drag-and-drop support (@dnd-kit TouchSensor, 150ms delay, 5px tolerance)
+- Page reload stale closure fix
+- Logo sizing: auth (`w-80 sm:w-96`), band selector (`w-64 sm:w-80`), sidebar (`w-16`)
+- Logo centered in sidebar with band name below (no truncate)
 
 ### Production URLs
 

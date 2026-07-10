@@ -15,12 +15,15 @@ export default function BandSettings() {
   const leaveBand = useBandStore((s) => s.leaveBand)
   const user = useAuthStore((s) => s.user)
   const updateProfile = useAuthStore((s) => s.updateProfile)
+  const changePassword = useAuthStore((s) => s.changePassword)
 
   const [tab, setTab] = useState<Tab>('band')
 
   const [name, setName] = useState('')
   const [description, setDescription] = useState('')
   const [profileName, setProfileName] = useState('')
+  const [currentPassword, setCurrentPassword] = useState('')
+  const [newPassword, setNewPassword] = useState('')
   const [error, setError] = useState('')
   const [success, setSuccess] = useState('')
   const [members, setMembers] = useState<memberService.Member[]>([])
@@ -66,6 +69,20 @@ export default function BandSettings() {
       setSuccess('Profile updated')
     } catch (err) {
       setError(err instanceof Error ? err.message : 'Failed to update profile')
+    }
+  }
+
+  async function handlePasswordSubmit(e: FormEvent) {
+    e.preventDefault()
+    setError('')
+    setSuccess('')
+    try {
+      await changePassword(currentPassword, newPassword)
+      setSuccess('Password updated')
+      setCurrentPassword('')
+      setNewPassword('')
+    } catch (err) {
+      setError(err instanceof Error ? err.message : 'Failed to update password')
     }
   }
 
@@ -164,26 +181,57 @@ export default function BandSettings() {
       )}
 
       {tab === 'profile' && (
-        <form onSubmit={handleProfileSubmit} className="max-w-sm">
-          <p className="mb-1 text-sm text-stage-muted">Email</p>
-          <p className="mb-5 border-b border-stage-border px-1 pb-2 text-stage-text">
-            {user?.email}
-          </p>
-          <label className="mb-1 block text-sm text-stage-muted">Name</label>
-          <input
-            type="text"
-            value={profileName}
-            onChange={(e) => setProfileName(e.target.value)}
-            className="mb-8 w-full border-b border-stage-border bg-transparent px-1 pb-2 text-stage-text outline-none transition-colors focus:border-stage-gold"
-            required
-          />
-          <button
-            type="submit"
-            className="rounded-full border border-stage-gold bg-stage-bg px-6 py-2 text-sm text-stage-gold transition-colors hover:bg-stage-gold hover:text-black"
-          >
-            Save profile
-          </button>
-        </form>
+        <div className="max-w-sm">
+          <form onSubmit={handleProfileSubmit}>
+            <p className="mb-1 text-sm text-stage-muted">Email</p>
+            <p className="mb-5 border-b border-stage-border px-1 pb-2 text-stage-text">
+              {user?.email}
+            </p>
+            <label className="mb-1 block text-sm text-stage-muted">Name</label>
+            <input
+              type="text"
+              value={profileName}
+              onChange={(e) => setProfileName(e.target.value)}
+              className="mb-8 w-full border-b border-stage-border bg-transparent px-1 pb-2 text-stage-text outline-none transition-colors focus:border-stage-gold"
+              required
+            />
+            <button
+              type="submit"
+              className="rounded-full border border-stage-gold bg-stage-bg px-6 py-2 text-sm text-stage-gold transition-colors hover:bg-stage-gold hover:text-black"
+            >
+              Save profile
+            </button>
+          </form>
+
+          <hr className="my-10 border-stage-border" />
+
+          <form onSubmit={handlePasswordSubmit}>
+            <h2 className="mb-4 text-base text-stage-text">Change password</h2>
+            <label className="mb-1 block text-sm text-stage-muted">Current password</label>
+            <input
+              type="password"
+              value={currentPassword}
+              onChange={(e) => setCurrentPassword(e.target.value)}
+              className="mb-5 w-full border-b border-stage-border bg-transparent px-1 pb-2 text-stage-text outline-none transition-colors focus:border-stage-gold"
+              required
+            />
+            <label className="mb-1 block text-sm text-stage-muted">New password</label>
+            <input
+              type="password"
+              value={newPassword}
+              onChange={(e) => setNewPassword(e.target.value)}
+              className="mb-8 w-full border-b border-stage-border bg-transparent px-1 pb-2 text-stage-text outline-none transition-colors focus:border-stage-gold"
+              required
+              minLength={6}
+            />
+            <button
+              type="submit"
+              className="rounded-full border border-stage-gold bg-stage-bg px-6 py-2 text-sm text-stage-gold transition-colors hover:bg-stage-gold hover:text-black"
+            >
+              Update password
+            </button>
+          </form>
+        </div>
       )}
 
       {tab === 'danger' && activeBand && (
