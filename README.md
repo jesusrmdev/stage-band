@@ -72,7 +72,7 @@ main (stable, deployable)
 | Frontend | https://stageband-frontend.vercel.app |
 | Backend  | https://stageband-backend.vercel.app |
 
-Test users: `test@stageband.com` / `test123` — `test2@stageband.com` / `test123`
+Test users: create via the registration page
 
 ## Beta Testing
 

@@ -116,7 +116,7 @@ chore: configure eslint
 | Frontend | https://stageband-frontend.vercel.app |
 | Backend  | https://stageband-backend.vercel.app |
 
-Test users: `test@stageband.com` / `test123` | `test2@stageband.com` / `test123`
+Test users: create via the registration page
 
 ### Blocked
 
@@ -138,10 +138,9 @@ See `docs/architecture/01-database-model.md` for full schema.
 
 ## Critical Context
 
-- Supabase project ref: blvmobkumifyakvqjyfa; region eu-west-1
 - Prisma 7 adapter: `PrismaPg` with `pg.Pool` (Supavisor pooler)
 - `NODE_TLS_REJECT_UNAUTHORIZED=0` required for Supabase self-signed cert
-- JWT in localStorage; expiry 7 days; fallback secret: 'stageband-dev-secret'
+- JWT in localStorage; expiry 7 days; secret via `JWT_SECRET` env var
 - Backend requires `prisma generate` before `tsc` in build
 - CORS: comma-separated origins via CORS_ORIGIN env var
 - Vercel Node.js: 24.x recommended (20.x deprecated after 2026-10-01)
