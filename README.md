@@ -1,6 +1,6 @@
 # StageBand
 
-> **Beta** — This project is in active development. Members of Ronald Timmers Band are testing it in real use. [Report a bug](https://github.com/jesusrmdev/StageBand/issues/new?labels=bug,beta-feedback&template=bug_report.yml).
+> **Beta** — This project is in active development. Members of Ronald Timmers Band are testing it in real use. [Report a bug](https://github.com/jesusrmdev/stage-band/issues/new?labels=bug,beta-feedback&template=bug_report.yml).
 
 SaaS platform for bands to manage rehearsals, gigs, setlists, repertoire, members, and external tools.
 
@@ -63,7 +63,7 @@ main (stable, deployable)
 ✅ Sprint 7 — Mobile responsiveness + Vercel deployment
 ✅ Sprint 8 — Settings page (band edit, delete, transfer ownership, leave band, user profile)
 
-### Latest Release — [v0.4.2](https://github.com/jesusrmdev/StageBand/releases/tag/v0.4.2)
+### Latest Release — [v0.4.2](https://github.com/jesusrmdev/stage-band/releases/tag/v0.4.2)
 
 ### Production
 
@@ -78,9 +78,9 @@ Test users: `test@stageband.com` / `test123` — `test2@stageband.com` / `test12
 
 StageBand is currently in **beta** with Ronald Timmers Band. If you find a bug or have feedback:
 
-1. Check [open issues](https://github.com/jesusrmdev/StageBand/issues)
-2. [Create a new bug report](https://github.com/jesusrmdev/StageBand/issues/new?labels=bug,beta-feedback&template=bug_report.yml)
-3. Or [suggest a feature](https://github.com/jesusrmdev/StageBand/issues/new?labels=enhancement&template=feature_request.yml)
+1. Check [open issues](https://github.com/jesusrmdev/stage-band/issues)
+2. [Create a new bug report](https://github.com/jesusrmdev/stage-band/issues/new?labels=bug,beta-feedback&template=bug_report.yml)
+3. Or [suggest a feature](https://github.com/jesusrmdev/stage-band/issues/new?labels=enhancement&template=feature_request.yml)
 
 ### Known limitations
 
@@ -93,7 +93,7 @@ StageBand is currently in **beta** with Ronald Timmers Band. If you find a bug o
 
 | Version | Date | Notes |
 |---------|------|-------|
-| [v0.4.2](https://github.com/jesusrmdev/StageBand/releases/tag/v0.4.2) | 2026-07-10 | Beta release — cascade delete fix |
-| [v0.3.8](https://github.com/jesusrmdev/StageBand/releases/tag/v0.3.8) | 2026-07-08 | Settings page, PWA, OG image |
+| [v0.4.2](https://github.com/jesusrmdev/stage-band/releases/tag/v0.4.2) | 2026-07-10 | Beta release — cascade delete fix |
+| [v0.3.8](https://github.com/jesusrmdev/stage-band/releases/tag/v0.3.8) | 2026-07-08 | Settings page, PWA, OG image |
 
 Next: Password recovery, invitation emails (Nodemailer), Google OAuth
