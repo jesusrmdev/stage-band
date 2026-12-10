@@ -12,9 +12,37 @@ SaaS platform for bands to manage rehearsals, gigs, setlists, repertoire, member
 | Styling | Tailwind CSS |
 | Backend | Node.js + Express |
 | Database | PostgreSQL (Supabase) |
-| ORM | Prisma |
-| Auth | Email/password + Google OAuth |
+| ORM | Prisma 7 + `@prisma/adapter-pg` (`pg` Pool) |
+| Auth | Email/password (JWT, HS256, 7d) |
 | Deploy | Vercel |
+
+## Database & TLS (Supabase)
+
+- Connection path (runtime): `backend/src/utils/prisma.ts` → Prisma Client → `PrismaPg` adapter → `pg.Pool` → Supabase PostgreSQL.
+- `DIRECT_URL` is used by runtime Prisma client and by Prisma migrations (`backend/prisma.config.ts`).
+- TLS is strict and explicit (no global TLS bypass): `pg.Pool` is configured with `ssl: { ca, rejectUnauthorized: true }`.
+- `SUPABASE_DB_CA_CERT` (PEM) is required; the backend fails fast if missing. PEM newlines can be provided as `\n`.
+- Do not disable TLS verification (`NODE_TLS_REJECT_UNAUTHORIZED=0` / `rejectUnauthorized:false` are not used).
+
+### Local setup (backend)
+
+1. `cd backend && npm install`
+2. Copy `backend/.env.example` to `backend/.env` and set real values (never commit `.env`).
+3. Set `DIRECT_URL`, `SUPABASE_DB_CA_CERT`, `JWT_SECRET`, `CORS_ORIGIN` (and `PORT` if needed).
+4. `npm run dev` (or `npm run build && npm start`).
+
+### Environment variables (backend)
+
+| Variable | Required | Purpose |
+|---|---|---|
+| `DIRECT_URL` | Yes | PostgreSQL connection string used by Prisma runtime and migrations |
+| `DATABASE_URL` | Optional (kept for config compatibility) | Supabase pooler/pgbouncer string (not used by current runtime code) |
+| `SUPABASE_DB_CA_CERT` | Yes | Supabase Postgres root CA certificate (PEM) for strict TLS validation |
+| `JWT_SECRET` | Yes | Secret used to sign/verify JWT auth tokens |
+| `CORS_ORIGIN` | Yes (recommended) | Allowed origin(s), comma-separated |
+| `PORT` | No | API port (default `3001`) |
+
+Frontend: `VITE_API_URL` (optional) sets the API base URL; defaults to `http://localhost:3001/api` (`frontend/src/services/config.ts`).
 
 ## Project Vision
 
@@ -62,6 +90,9 @@ main (stable, deployable)
 ✅ Sprint 6 — Songs, Members, Setlists (drag-and-drop), Tools + Invitations
 ✅ Sprint 7 — Mobile responsiveness + Vercel deployment
 ✅ Sprint 8 — Settings page (band edit, delete, transfer ownership, leave band, user profile)
+✅ Security/ops (branch): strict Supabase TLS validation (explicit CA, no TLS bypass), JWT secret/payload validation hardening, Supabase connectivity incident recovered (paused project resumed)
+
+> Note: independent provenance verification of the Supabase root CA against the Dashboard-downloaded certificate is pending. TLS validation is technically enforced in code.
 
 ### Latest Release — [v0.4.2](https://github.com/jesusrmdev/stage-band/releases/tag/v0.4.2)
 
@@ -88,6 +119,7 @@ StageBand is currently in **beta** with Ronald Timmers Band. If you find a bug o
 - Invitation emails not yet sent (share invite links manually)
 - No rate limiting on login
 - No email verification
+- Supabase root CA provenance not yet independently verified against Dashboard-downloaded cert (pending)
 
 ### Release
 
