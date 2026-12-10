@@ -38,7 +38,7 @@ stageband/
 │   │   ├── controllers/  # Request handlers
 │   │   ├── services/     # Business logic
 │   │   ├── middleware/   # Auth guards, error handler, validation
-│   │   ├── utils/        # Helpers
+│   │   ├── utils/        # Helpers (Prisma/DB client, JWT)
 │   │   ├── types/        # Shared types
 │   │   └── index.ts      # Entry point
 │   ├── prisma/
@@ -67,3 +67,10 @@ stageband/
 - Pages follow the same name as the route segment
 - Components are either generic (`ui/`) or domain-specific (`band/`, `rehearsals/`, etc.)
 - Services in frontend = API calls; Services in backend = business logic
+
+## Database connection & TLS
+
+- Runtime: `backend/src/utils/prisma.ts` creates `pg.Pool` with `DIRECT_URL` and explicit `ssl: { ca, rejectUnauthorized: true }`, wraps it with `PrismaPg`, then exports `PrismaClient`.
+- `SUPABASE_DB_CA_CERT` (PEM) is required; the process fails fast if missing. PEM `\n` escapes are normalized.
+- TLS verification is never disabled (no `NODE_TLS_REJECT_UNAUTHORIZED=0`, no `rejectUnauthorized:false`).
+- Migrations use `DIRECT_URL` via `backend/prisma.config.ts`.
